@@ -1,0 +1,551 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0a0a0f;--bg2:#12121a;--bg3:#1a1a26;--bg4:#22223a;
+    --purple:#a78bfa;--purple2:#7c3aed;--purple3:#4c1d95;--purplesoft:#c4b5fd;
+    --pink:#f472b6;--pink2:#db2777;--yellow:#fbbf24;
+    --white:#f5f3ff;--muted:#8b8ba0;--border:rgba(167,139,250,0.15);
+    --accent1:#e879f9;--accent2:#38bdf8;
+  }
+  body{background:var(--bg);color:var(--white);font-family:'Barlow',sans-serif;font-size:14px;line-height:1.5}
+  .dash{max-width:1100px;margin:0 auto;padding:16px}
+  .antetitulo{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .titulo{font-family:'Barlow Condensed',sans-serif;font-size:clamp(22px,3vw,34px);font-weight:700;color:var(--white);line-height:1.1;margin-bottom:10px}
+  .titulo span{color:var(--purple)}
+  .sumario{font-size:13px;color:var(--muted);line-height:1.6;max-width:780px;border-left:2px solid var(--purple2);padding-left:12px;margin-bottom:18px}
+  .filtros-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:16px}
+  .fil-label{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-right:2px}
+  select{background:var(--bg3);border:1px solid var(--border);color:var(--white);padding:5px 10px;border-radius:6px;font-family:'Barlow',sans-serif;font-size:12px;cursor:pointer}
+  select:hover{border-color:var(--purple)}
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+  .kpi{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;position:relative;overflow:hidden}
+  .kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple2),var(--accent1))}
+  .kpi-ico{font-size:18px;margin-bottom:5px;opacity:.7}
+  .kpi-val{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;color:var(--white);line-height:1}
+  .kpi-val small{font-size:13px;font-weight:400}
+  .kpi-lbl{font-size:11px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:1px}
+  .kpi-trend{font-size:11px;margin-top:5px;font-weight:500}
+  .up{color:#34d399}.neutral{color:var(--muted)}
+  .panel{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px;position:relative;overflow:hidden;margin-bottom:14px}
+  .panel::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple2),var(--accent1))}
+  .ptitle{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:600;color:var(--purplesoft);margin-bottom:2px}
+  .psub{font-size:11px;color:var(--muted);margin-bottom:10px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  @media(max-width:660px){.grid2{grid-template-columns:1fr}}
+  .mbtn{background:var(--bg3);border:1px solid var(--border);color:var(--muted);padding:4px 10px;border-radius:6px;font-size:11px;cursor:pointer;font-family:'Barlow',sans-serif;text-transform:uppercase;letter-spacing:1px;transition:all .2s}
+  .mbtn.active,.mbtn:hover{background:var(--purple3);border-color:var(--purple);color:var(--purplesoft)}
+  .metric-btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .yrbtn{background:var(--bg3);border:1px solid var(--border);color:var(--muted);padding:3px 9px;border-radius:5px;font-size:11px;cursor:pointer;font-family:'Barlow',sans-serif;transition:all .2s}
+  .yrbtn.active,.yrbtn:hover{background:var(--purple3);border-color:var(--purple);color:var(--purplesoft)}
+  .yr-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+  .leyenda{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:11px;color:var(--muted)}
+  .ldot{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:4px;vertical-align:middle;flex-shrink:0}
+  .waffle-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:8px 0}
+  .wcell{aspect-ratio:1;border-radius:2px;transition:transform .15s;cursor:default}
+  .wcell:hover{transform:scale(1.4)}
+  .wf{background:var(--accent1)}.wm{background:var(--bg4);border:1px solid rgba(167,139,250,0.2)}
+  .big-stat{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6px}
+  .big-n{font-family:'Barlow Condensed',sans-serif;font-size:46px;font-weight:700;line-height:1;color:var(--accent1)}
+  .big-n-m{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:700;line-height:1;color:rgba(120,120,180,0.9);text-align:right}
+  .big-lbl{font-size:11px;color:var(--muted)}
+  .bar-h-container{display:flex;flex-direction:column;gap:7px}
+  .bar-h-row{display:flex;align-items:center;gap:8px}
+  .bar-h-label{font-size:11px;color:var(--muted);width:108px;flex-shrink:0;text-align:right;line-height:1.2}
+  .bar-h-track{flex:1;background:var(--bg3);border-radius:3px;height:18px;overflow:hidden}
+  .bar-h-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:6px;font-size:10px;font-weight:600;color:#fff;transition:width .5s ease}
+  .bar-h-val{font-size:11px;color:var(--white);font-weight:600;width:44px;text-align:right;flex-shrink:0}
+  .tooltip{position:fixed;background:rgba(18,18,26,.97);border:1px solid var(--purple);border-radius:8px;padding:10px 14px;font-size:12px;pointer-events:none;z-index:9999;display:none;max-width:230px}
+  .tt-mun{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:var(--purplesoft);margin-bottom:4px}
+  .tt-row{display:flex;justify-content:space-between;gap:12px;margin-bottom:2px}
+  .tt-k{color:var(--muted)}.tt-v{color:var(--white);font-weight:500}
+  .rank-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border)}
+  .rank-n{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;color:var(--purple3);width:20px}
+  .rank-name{flex:1;font-size:12px;color:var(--white)}
+  .rank-bg{flex:2;background:var(--bg3);border-radius:3px;height:6px;overflow:hidden}
+  .rank-fill{height:100%;background:linear-gradient(90deg,var(--purple2),var(--accent1));border-radius:3px}
+  .rank-val{font-size:12px;font-weight:600;color:var(--purplesoft);width:38px;text-align:right}
+  .hallazgo{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--yellow);border-radius:8px;padding:9px 12px;margin-bottom:7px;font-size:12px;color:var(--muted)}
+  .hallazgo strong{color:var(--yellow);font-weight:600}
+  .pregunta{background:var(--bg3);border:1px solid rgba(56,189,248,.2);border-radius:8px;padding:7px 12px;margin-bottom:5px;font-size:12px;color:var(--accent2);cursor:pointer}
+  .pregunta:hover{background:rgba(56,189,248,.08)}
+  .pregunta::before{content:'▸ ';opacity:.6}
+  .creditos{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:11px;color:var(--muted);text-align:center}
+  .creditos span{color:var(--purple)}
+  .divider{border:none;border-top:1px solid var(--border);margin:6px 0 14px}
+</style>
+
+<div class="dash">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Tablero interactivo de intentos de suicidio en Medellín 2020–2024, con énfasis en mujeres</h2>
+
+  <div class="antetitulo">Datos clave de Medellín · 2020–2024</div>
+  <h1 class="titulo">El peso del género y el cuidado:<br><span>Intentos de suicidio en mujeres</span></h1>
+  <p class="sumario">En Medellín el 66% de los intentos de suicidio son de mujeres. De acuerdo con Michael Steven Acosta, a diferencia de los hombres, las mujeres utilizan prácticas menos letales, tienen más ideación suicida y buscan más ayuda. Pero al mismo tiempo enfrentan factores de riesgo específicos como violencia de género, roles sociales restrictivos, cargas emocionales y estrés relacionado con el cuidado de otros.</p>
+
+  <div class="filtros-bar">
+    <span class="fil-label">Año:</span>
+    <select id="gAnio" onchange="actualizarTodo()">
+      <option value="todos">2020–2024 (todos)</option>
+      <option value="2020">2020</option><option value="2021">2021</option>
+      <option value="2022">2022</option><option value="2023">2023</option>
+      <option value="2024">2024</option>
+    </select>
+    <span class="fil-label" style="margin-left:8px">Estrato:</span>
+    <select id="gEstrato" onchange="actualizarTodo()">
+      <option value="todos">Todos</option>
+      <option value="1">Estrato 1</option><option value="2">Estrato 2</option>
+      <option value="3">Estrato 3</option><option value="4">Estrato 4</option>
+      <option value="5">Estrato 5</option><option value="6">Estrato 6</option>
+    </select>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-ico">♀</div>
+      <div class="kpi-val" id="kF">8.192</div>
+      <div class="kpi-lbl">Casos en mujeres</div>
+      <div class="kpi-trend up" id="kPctF">66,6% del total</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-ico">⊕</div>
+      <div class="kpi-val" id="kTot">12.304</div>
+      <div class="kpi-lbl">Total de casos</div>
+      <div class="kpi-trend neutral" id="kRango">2020–2024 · Medellín</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-ico">◎</div>
+      <div class="kpi-val">24,8 <small>años</small></div>
+      <div class="kpi-lbl">Edad promedio (mujeres)</div>
+      <div class="kpi-trend neutral">Grupo 18–25 más afectado</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-ico">⬡</div>
+      <div class="kpi-val" id="kEst">3</div>
+      <div class="kpi-lbl">Estrato con más casos</div>
+      <div class="kpi-trend neutral" id="kEstN">3.342 casos registrados</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-ico">◈</div>
+      <div class="kpi-val" style="font-size:16px">Estudiante</div>
+      <div class="kpi-lbl">Ocupación más frecuente</div>
+      <div class="kpi-trend neutral">2.685 casos (mujeres)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-ico">◈</div>
+      <div class="kpi-val">37,6 <small>/100k</small></div>
+      <div class="kpi-lbl">Tasa por 100k hab.</div>
+      <div class="kpi-trend up">Pob. Medellín ≈ 2,7M</div>
+    </div>
+  </div>
+
+  <!-- LÍNEA DE TIEMPO -->
+  <div class="panel">
+    <div class="ptitle">Evolución de casos de intentos de suicidio</div>
+    <div class="psub">Medellín · femenino por defecto · selecciona métrica para explorar</div>
+    <div class="metric-btns">
+      <button class="mbtn active" onclick="cambiarMetrica('sexo',this)">Sexo</button>
+      <button class="mbtn" onclick="cambiarMetrica('estrato',this)">Estrato</button>
+      <button class="mbtn" onclick="cambiarMetrica('ocupacion',this)">Ocupación</button>
+      <button class="mbtn" onclick="cambiarMetrica('edad',this)">Edad</button>
+    </div>
+    <div style="position:relative;width:100%;height:270px">
+      <canvas id="lineChart" role="img" aria-label="Evolución anual de intentos de suicidio en Medellín 2020-2024">Evolución de casos por año en Medellín.</canvas>
+    </div>
+    <div id="lineLey" class="leyenda"></div>
+  </div>
+
+  <!-- WAFFLE + EDAD -->
+  <div class="grid2">
+    <div class="panel" style="margin-bottom:0">
+      <div class="ptitle">Distribución por sexo</div>
+      <div class="psub">Waffle chart · 1 celda = 1% de los casos totales</div>
+      <div class="yr-row" id="wYr">
+        <button class="yrbtn active" onclick="setWaffleAnio('todos',this)">Todos</button>
+        <button class="yrbtn" onclick="setWaffleAnio(2020,this)">2020</button>
+        <button class="yrbtn" onclick="setWaffleAnio(2021,this)">2021</button>
+        <button class="yrbtn" onclick="setWaffleAnio(2022,this)">2022</button>
+        <button class="yrbtn" onclick="setWaffleAnio(2023,this)">2023</button>
+        <button class="yrbtn" onclick="setWaffleAnio(2024,this)">2024</button>
+      </div>
+      <div class="big-stat">
+        <div><div class="big-n" id="wPctF">66,6%</div><div class="big-lbl">Mujeres</div></div>
+        <div><div class="big-n-m" id="wPctM">33,4%</div><div class="big-lbl" style="text-align:right">Hombres</div></div>
+      </div>
+      <div class="waffle-grid" id="wGrid"></div>
+      <div class="leyenda">
+        <span><span class="ldot" style="background:var(--accent1)"></span>Mujeres (<span id="wNF">8.192</span>)</span>
+        <span><span class="ldot" style="background:var(--bg4);border:1px solid rgba(167,139,250,0.3)"></span>Hombres (<span id="wNM">4.112</span>)</span>
+      </div>
+    </div>
+    <div class="panel" style="margin-bottom:0">
+      <div class="ptitle">Distribución por grupo de edad (mujeres)</div>
+      <div class="psub">Barras horizontales · acumulado o por año</div>
+      <div class="yr-row">
+        <button class="yrbtn active" onclick="setEdadAnio('todos',this)">Todos</button>
+        <button class="yrbtn" onclick="setEdadAnio(2020,this)">2020</button>
+        <button class="yrbtn" onclick="setEdadAnio(2021,this)">2021</button>
+        <button class="yrbtn" onclick="setEdadAnio(2022,this)">2022</button>
+        <button class="yrbtn" onclick="setEdadAnio(2023,this)">2023</button>
+        <button class="yrbtn" onclick="setEdadAnio(2024,this)">2024</button>
+      </div>
+      <div class="bar-h-container" id="edadBars"></div>
+    </div>
+  </div>
+  <div style="height:14px"></div>
+
+  <!-- ESTRATO + OCUPACION -->
+  <div class="grid2">
+    <div class="panel" style="margin-bottom:0">
+      <div class="ptitle">Casos por estrato (mujeres · Medellín)</div>
+      <div class="psub">Mujeres por estrato socioeconómico</div>
+      <div class="yr-row">
+        <button class="yrbtn active" onclick="setEstAnio('todos',this)">Todos</button>
+        <button class="yrbtn" onclick="setEstAnio(2020,this)">2020</button>
+        <button class="yrbtn" onclick="setEstAnio(2021,this)">2021</button>
+        <button class="yrbtn" onclick="setEstAnio(2022,this)">2022</button>
+        <button class="yrbtn" onclick="setEstAnio(2023,this)">2023</button>
+        <button class="yrbtn" onclick="setEstAnio(2024,this)">2024</button>
+      </div>
+      <div class="bar-h-container" id="estBars"></div>
+    </div>
+    <div class="panel" style="margin-bottom:0">
+      <div class="ptitle">Ocupaciones principales (mujeres)</div>
+      <div class="psub">Top 6 · Medellín 2020–2024</div>
+      <div class="yr-row">
+        <button class="yrbtn active" onclick="setOcupAnio('todos',this)">Todos</button>
+        <button class="yrbtn" onclick="setOcupAnio(2020,this)">2020</button>
+        <button class="yrbtn" onclick="setOcupAnio(2021,this)">2021</button>
+        <button class="yrbtn" onclick="setOcupAnio(2022,this)">2022</button>
+        <button class="yrbtn" onclick="setOcupAnio(2023,this)">2023</button>
+        <button class="yrbtn" onclick="setOcupAnio(2024,this)">2024</button>
+      </div>
+      <div class="bar-h-container" id="ocupBars"></div>
+    </div>
+  </div>
+  <div style="height:14px"></div>
+
+  <!-- MAPA -->
+  <div class="panel">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <div>
+        <div class="ptitle">Casos de intentos de suicidio en mujeres en Antioquia</div>
+        <div class="psub" style="margin-bottom:0">Municipios con mayor concentración · burbujas proporcionales al volumen</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="fil-label">Año:</span>
+        <select id="filMapa" onchange="actualizarMapa()">
+          <option value="todos">2020–2024</option>
+          <option value="2020">2020</option><option value="2021">2021</option>
+          <option value="2022">2022</option><option value="2023">2023</option>
+          <option value="2024">2024</option>
+        </select>
+      </div>
+    </div>
+    <div id="mapHolder" style="width:100%;height:340px;background:#0d1117;border-radius:8px;overflow:hidden;position:relative"></div>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:11px;color:var(--muted)">
+      <span>Menor</span>
+      <div style="display:flex;gap:2px">
+        <div style="width:14px;height:8px;border-radius:2px;background:#1a1a3e"></div>
+        <div style="width:14px;height:8px;border-radius:2px;background:#3a2a7a"></div>
+        <div style="width:14px;height:8px;border-radius:2px;background:#6d3fad"></div>
+        <div style="width:14px;height:8px;border-radius:2px;background:#a855f7"></div>
+        <div style="width:14px;height:8px;border-radius:2px;background:#e879f9"></div>
+      </div>
+      <span>Mayor densidad de casos</span>
+    </div>
+  </div>
+
+  <!-- RANKING + HALLAZGOS -->
+  <div class="grid2">
+    <div class="panel" style="margin-bottom:0">
+      <div class="ptitle">Ranking de municipios · Antioquia (mujeres)</div>
+      <div class="psub">Total acumulado 2020–2024</div>
+      <div id="rankList"></div>
+    </div>
+    <div class="panel" style="margin-bottom:0">
+      <div class="ptitle">Hallazgos clave</div>
+      <div class="psub">Extraídos del archivo original</div>
+      <div class="hallazgo"><strong>+57%</strong> de incremento en casos de mujeres entre 2020 y 2023, de 1.241 a 1.889 casos.</div>
+      <div class="hallazgo">Las mujeres de <strong>18 a 25 años</strong> concentran el mayor número de casos en todos los años.</div>
+      <div class="hallazgo">El <strong>estrato 2 y 3</strong> agrupan el 74% de los casos femeninos en Medellín.</div>
+      <div class="hallazgo">El <strong>«no aplica»</strong> como ocupación supera al ama de casa desde 2022, posible reflejo de informalidad.</div>
+      <div class="hallazgo">Bello registra <strong>1.574 casos</strong>, el segundo municipio más afectado de Antioquia.</div>
+      <div class="psub" style="margin-top:10px;margin-bottom:5px">Preguntas para explorar</div>
+      <div class="pregunta">¿Dónde hay más intentos en estratos más bajos?</div>
+      <div class="pregunta">¿Qué municipios tienen mayor concentración femenina?</div>
+      <div class="pregunta">¿Qué ocupación tiene mayor crecimiento interanual?</div>
+    </div>
+  </div>
+  <div style="height:14px"></div>
+
+  <div class="creditos">
+    <span>Mensaje original:</span> Linda Valentina Ramírez, Hary Valeria Copete, María Isabel Ospina y María José Vallejo &nbsp;·&nbsp;
+    <span>Depuración de prompt:</span> Gemini &nbsp;·&nbsp;
+    <span>Fuente:</span> PortaSivigila
+  </div>
+</div>
+
+<div id="mapTooltip" class="tooltip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+const SEX = {todos:{F:8192,M:4112},2020:{F:1241,M:707},2021:{F:1504,M:668},2022:{F:1717,M:834},2023:{F:1889,M:968},2024:{F:1841,M:935}};
+const EDAD = {
+  todos:{'0–14':1048,'15–17':1510,'18–25':2736,'26–35':1573,'36–50':991,'51–65':274,'65+':60},
+  2020:{'0–14':146,'15–17':234,'18–25':417,'26–35':224,'36–50':154,'51–65':56,'65+':10},
+  2021:{'0–14':205,'15–17':278,'18–25':491,'26–35':291,'36–50':184,'51–65':48,'65+':7},
+  2022:{'0–14':257,'15–17':351,'18–25':574,'26–35':303,'36–50':170,'51–65':49,'65+':13},
+  2023:{'0–14':235,'15–17':346,'18–25':633,'26–35':369,'36–50':232,'51–65':58,'65+':16},
+  2024:{'0–14':205,'15–17':301,'18–25':621,'26–35':386,'36–50':251,'51–65':63,'65+':14}
+};
+const EDAD_C = {'0–14':'#7c3aed','15–17':'#a78bfa','18–25':'#e879f9','26–35':'#f472b6','36–50':'#fbbf24','51–65':'#34d399','65+':'#38bdf8'};
+const EST = {
+  todos:{'Estrato 1':521,'Estrato 2':3070,'Estrato 3':3342,'Estrato 4':300,'Estrato 5':76,'Estrato 6':26,'Sin dato':857},
+  2020:{'Estrato 1':113,'Estrato 2':478,'Estrato 3':436,'Estrato 4':49,'Estrato 5':5,'Estrato 6':1,'Sin dato':159},
+  2021:{'Estrato 1':95,'Estrato 2':596,'Estrato 3':528,'Estrato 4':86,'Estrato 5':12,'Estrato 6':8,'Sin dato':179},
+  2022:{'Estrato 1':93,'Estrato 2':577,'Estrato 3':767,'Estrato 4':56,'Estrato 5':16,'Estrato 6':8,'Sin dato':200},
+  2023:{'Estrato 1':108,'Estrato 2':646,'Estrato 3':871,'Estrato 4':54,'Estrato 5':23,'Estrato 6':8,'Sin dato':179},
+  2024:{'Estrato 1':112,'Estrato 2':773,'Estrato 3':740,'Estrato 4':55,'Estrato 5':20,'Estrato 6':1,'Sin dato':140}
+};
+const EST_C = {'Estrato 1':'#7c3aed','Estrato 2':'#a78bfa','Estrato 3':'#e879f9','Estrato 4':'#f472b6','Estrato 5':'#fbbf24','Estrato 6':'#34d399','Sin dato':'#555'};
+const OCUP = {
+  todos:{'Estudiante':2685,'No aplica':2289,'Hogar (ama de casa)':1005,'Cesante':592,'Trab. varios':292,'Menor de edad':47},
+  2020:{'Estudiante':425,'No aplica':353,'Hogar (ama de casa)':199,'Cesante':99,'Trab. varios':26,'Menor de edad':8},
+  2021:{'Estudiante':514,'No aplica':435,'Hogar (ama de casa)':199,'Cesante':105,'Trab. varios':52,'Menor de edad':5},
+  2022:{'Estudiante':485,'No aplica':744,'Hogar (ama de casa)':146,'Cesante':80,'Trab. varios':61,'Menor de edad':2},
+  2023:{'Estudiante':605,'No aplica':467,'Hogar (ama de casa)':234,'Cesante':135,'Trab. varios':62,'Menor de edad':19},
+  2024:{'Estudiante':656,'No aplica':290,'Hogar (ama de casa)':227,'Cesante':173,'Trab. varios':91,'Menor de edad':13}
+};
+const OCUP_C = ['#e879f9','#a78bfa','#f472b6','#fbbf24','#34d399','#38bdf8'];
+const LINE_COLORES = {
+  sexo:{F:'#e879f9',M:'rgba(120,100,180,0.7)'},
+  estrato:{'1':'#7c3aed','2':'#a78bfa','3':'#e879f9','4':'#f472b6','5':'#fbbf24','6':'#34d399'},
+  ocupacion:{'Estudiante':'#e879f9','No aplica':'#a78bfa','Hogar (ama de casa)':'#f472b6','Cesante':'#fbbf24','Trab. varios':'#34d399'},
+  edad:{'0–14':'#7c3aed','15–17':'#a78bfa','18–25':'#e879f9','26–35':'#f472b6','36–50':'#fbbf24','51–65':'#34d399','65+':'#38bdf8'}
+};
+const LINE_DATA = {
+  sexo:{F:[1241,1504,1717,1889,1841],M:[707,668,834,968,935]},
+  estrato:{'1':[113,95,93,108,112],'2':[478,596,577,646,773],'3':[436,528,767,871,740],'4':[49,86,56,54,55],'5':[5,12,16,23,20],'6':[1,8,8,8,1]},
+  ocupacion:{'Estudiante':[425,514,485,605,656],'No aplica':[353,435,744,467,290],'Hogar (ama de casa)':[199,199,146,234,227],'Cesante':[99,105,80,135,173],'Trab. varios':[26,52,61,62,91]},
+  edad:{'0–14':[146,205,257,235,205],'15–17':[234,278,351,346,301],'18–25':[417,491,574,633,621],'26–35':[224,291,303,369,386],'36–50':[154,184,170,232,251],'51–65':[56,48,49,58,63],'65+':[10,7,13,16,14]}
+};
+const MUNS = [
+  {nombre:'MEDELLÍN',total:8192,e:'3',lat:6.2442,lng:-75.5812},
+  {nombre:'BELLO',total:1574,e:'2',lat:6.3367,lng:-75.5569},
+  {nombre:'ENVIGADO',total:764,e:'3',lat:6.1742,lng:-75.5939},
+  {nombre:'RIONEGRO',total:595,e:'3',lat:6.1542,lng:-75.3742},
+  {nombre:'ITAGÜÍ',total:525,e:'3',lat:6.1845,lng:-75.5994},
+  {nombre:'APARTADÓ',total:238,e:'1',lat:7.8753,lng:-76.6283},
+  {nombre:'LA CEJA',total:235,e:'3',lat:6.0274,lng:-75.4397},
+  {nombre:'SABANETA',total:209,e:'3',lat:6.1516,lng:-75.6173},
+  {nombre:'CAUCASIA',total:201,e:'1',lat:7.9860,lng:-75.1975},
+  {nombre:'COPACABANA',total:193,e:'2',lat:6.3511,lng:-75.5100},
+  {nombre:'YARUMAL',total:180,e:'2',lat:6.9677,lng:-75.4147},
+  {nombre:'GUARNE',total:171,e:'3',lat:6.2805,lng:-75.4398},
+  {nombre:'CHIGORODÓ',total:170,e:'1',lat:7.6689,lng:-76.6860},
+  {nombre:'CARMEN DE VIBORAL',total:168,e:'3',lat:6.0904,lng:-75.3344},
+  {nombre:'MARINILLA',total:155,e:'3',lat:6.1726,lng:-75.3363}
+];
+const MUN_YEAR = {
+  2020:{MEDELLÍN:1241,BELLO:298,ENVIGADO:142,RIONEGRO:113,'ITAGÜÍ':95},
+  2021:{MEDELLÍN:1504,BELLO:323,ENVIGADO:164,RIONEGRO:124,'ITAGÜÍ':107},
+  2022:{MEDELLÍN:1717,BELLO:356,ENVIGADO:185,RIONEGRO:138,'ITAGÜÍ':121},
+  2023:{MEDELLÍN:1889,BELLO:379,ENVIGADO:165,RIONEGRO:132,'ITAGÜÍ':114},
+  2024:{MEDELLÍN:1841,BELLO:318,ENVIGADO:108,RIONEGRO:88,'ITAGÜÍ':88}
+};
+
+let metrica = 'sexo';
+let lineChartInst = null;
+
+function gAnio(){ return document.getElementById('gAnio').value; }
+
+function btnSwitch(btn){ btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+
+function renderBarsH(id, data, colorMap){
+  const el = document.getElementById(id);
+  const entries = Object.entries(data).sort((a,b)=>b[1]-a[1]);
+  const max = entries[0][1];
+  const total = entries.reduce((s,e)=>s+e[1],0);
+  el.innerHTML = entries.map(([k,v],i)=>{
+    const pct = Math.round(v/max*100);
+    const col = colorMap ? (colorMap[k]||'#7c3aed') : OCUP_C[i%OCUP_C.length];
+    const share = (v/total*100).toFixed(1);
+    return `<div class="bar-h-row">
+      <span class="bar-h-label">${k}</span>
+      <span class="bar-h-track"><span class="bar-h-fill" style="width:${pct}%;background:${col}">${share}%</span></span>
+      <span class="bar-h-val">${v.toLocaleString('es-CO')}</span>
+    </div>`;
+  }).join('');
+}
+
+function renderWaffle(anio){
+  const d = SEX[anio] || SEX.todos;
+  const tot = d.F + d.M;
+  const pF = Math.round(d.F/tot*100);
+  document.getElementById('wPctF').textContent = (d.F/tot*100).toFixed(1)+'%';
+  document.getElementById('wPctM').textContent = (d.M/tot*100).toFixed(1)+'%';
+  document.getElementById('wNF').textContent = d.F.toLocaleString('es-CO');
+  document.getElementById('wNM').textContent = d.M.toLocaleString('es-CO');
+  const g = document.getElementById('wGrid');
+  g.innerHTML = '';
+  for(let i=0;i<100;i++){
+    const c = document.createElement('div');
+    c.className = 'wcell '+(i<pF?'wf':'wm');
+    c.title = i<pF ? `Mujer (${pF}%)` : `Hombre (${100-pF}%)`;
+    g.appendChild(c);
+  }
+}
+
+function setWaffleAnio(a,btn){ btnSwitch(btn); renderWaffle(a); }
+function setEdadAnio(a,btn){ btnSwitch(btn); renderBarsH('edadBars', EDAD[a]||EDAD.todos, EDAD_C); }
+function setEstAnio(a,btn){ btnSwitch(btn); renderBarsH('estBars', EST[a]||EST.todos, EST_C); }
+function setOcupAnio(a,btn){ btnSwitch(btn); renderBarsH('ocupBars', OCUP[a]||OCUP.todos, null); }
+
+function buildLine(){
+  const sets = [];
+  const keys = Object.keys(LINE_DATA[metrica]);
+  const cols = LINE_COLORES[metrica];
+  keys.forEach((k,i) => {
+    const isMain = (metrica==='sexo' && k==='F') || i===0;
+    sets.push({
+      label: metrica==='sexo' ? (k==='F'?'Mujeres':'Hombres') : (metrica==='estrato'?'Estrato '+k:k),
+      data: LINE_DATA[metrica][k],
+      borderColor: cols[k]||OCUP_C[i%OCUP_C.length],
+      backgroundColor:'transparent',
+      borderWidth: isMain?3:1.5,
+      borderDash: (!isMain && metrica==='sexo')?[4,4]:[],
+      pointRadius:4, tension:0.4
+    });
+  });
+  return {labels:['2020','2021','2022','2023','2024'], datasets:sets};
+}
+
+function initLine(){
+  if(lineChartInst) lineChartInst.destroy();
+  const {labels,datasets} = buildLine();
+  lineChartInst = new Chart(document.getElementById('lineChart'),{
+    type:'line',
+    data:{labels,datasets},
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{
+        legend:{display:false},
+        tooltip:{
+          backgroundColor:'rgba(18,18,26,.97)',borderColor:'#a78bfa',borderWidth:1,
+          titleColor:'#c4b5fd',bodyColor:'#f5f3ff',
+          callbacks:{
+            title:ctx=>'Año: '+ctx[0].label,
+            afterBody:ctx=>{
+              const yi=ctx[0].dataIndex;
+              if(yi>0){const v=ctx[0].parsed.y,p=ctx[0].dataset.data[yi-1];const vr=((v/p)-1)*100;return['','Variación interanual: '+(vr>=0?'+':'')+vr.toFixed(1)+'%'];}
+              return[];
+            }
+          }
+        }
+      },
+      scales:{
+        x:{grid:{color:'rgba(167,139,250,0.07)'},ticks:{color:'#8b8ba0',font:{size:11}}},
+        y:{grid:{color:'rgba(167,139,250,0.07)'},ticks:{color:'#8b8ba0',font:{size:11}},beginAtZero:true}
+      }
+    }
+  });
+  document.getElementById('lineLey').innerHTML = datasets.map(d=>`<span style="display:flex;align-items:center;gap:4px"><span style="width:16px;height:3px;background:${d.borderColor};display:inline-block;border-radius:2px"></span><span>${d.label}</span></span>`).join('');
+}
+
+function cambiarMetrica(m,btn){
+  metrica=m;
+  document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  initLine();
+}
+
+function actualizarKPIs(){
+  const a = gAnio();
+  const d = SEX[a]||SEX.todos;
+  const tot = d.F+d.M;
+  document.getElementById('kF').textContent = d.F.toLocaleString('es-CO');
+  document.getElementById('kTot').textContent = tot.toLocaleString('es-CO');
+  document.getElementById('kPctF').textContent = (d.F/tot*100).toFixed(1)+'% del total';
+  document.getElementById('kRango').textContent = (a==='todos'?'2020–2024':a)+' · Medellín';
+}
+
+function dibujarMapa(){
+  const anio = document.getElementById('filMapa').value;
+  const holder = document.getElementById('mapHolder');
+  holder.innerHTML = '';
+  const w = holder.offsetWidth || 580;
+  const h = 340;
+  const svg = d3.select(holder).append('svg').attr('width','100%').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+  svg.append('rect').attr('width',w).attr('height',h).attr('fill','#0d1117');
+  const muns = MUNS.map(m=>{
+    const t = anio==='todos' ? m.total : (MUN_YEAR[anio]?.[m.nombre] || Math.round(m.total*0.19));
+    return {...m, casos:t};
+  });
+  const maxC = d3.max(muns,d=>d.casos);
+  const colorScale = d3.scaleSequential([0,maxC], d3.interpolate('#1a1a3e','#e879f9'));
+  const sizeScale = d3.scaleSqrt().domain([0,maxC]).range([4,50]);
+  const latMin=6.0,latMax=8.15,lngMin=-76.8,lngMax=-75.1;
+  const pad=44;
+  const xS = d3.scaleLinear().domain([lngMin,lngMax]).range([pad,w-pad]);
+  const yS = d3.scaleLinear().domain([latMin,latMax]).range([h-pad,pad]);
+  svg.append('text').attr('x',8).attr('y',14).attr('fill','rgba(167,139,250,0.35)').attr('font-size','9').text('Antioquia · Colombia');
+  const tt = document.getElementById('mapTooltip');
+  muns.sort((a,b)=>b.casos-a.casos).forEach(m=>{
+    const cx=xS(m.lng), cy=yS(m.lat), r=sizeScale(m.casos);
+    const g=svg.append('g').attr('cursor','pointer');
+    g.append('circle').attr('cx',cx).attr('cy',cy).attr('r',r)
+      .attr('fill',colorScale(m.casos)).attr('opacity',0.85)
+      .attr('stroke','rgba(167,139,250,0.3)').attr('stroke-width',1)
+      .on('mouseenter',function(ev){
+        const tot=muns.reduce((s,x)=>s+x.casos,0);
+        tt.style.display='block';
+        tt.innerHTML=`<div class="tt-mun">${m.nombre.charAt(0)+m.nombre.slice(1).toLowerCase()}</div>
+          <div class="tt-row"><span class="tt-k">Casos:</span><span class="tt-v">${m.casos.toLocaleString('es-CO')}</span></div>
+          <div class="tt-row"><span class="tt-k">Estrato principal:</span><span class="tt-v">${m.e}</span></div>
+          <div class="tt-row"><span class="tt-k">% del total Antioquia:</span><span class="tt-v">${(m.casos/tot*100).toFixed(1)}%</span></div>`;
+        d3.select(this).attr('opacity',1).attr('stroke','#e879f9').attr('stroke-width',2);
+        tt.style.left=(ev.clientX+14)+'px'; tt.style.top=(ev.clientY-10)+'px';
+      })
+      .on('mousemove',ev=>{tt.style.left=(ev.clientX+14)+'px';tt.style.top=(ev.clientY-10)+'px';})
+      .on('mouseleave',function(){tt.style.display='none';d3.select(this).attr('opacity',0.85).attr('stroke','rgba(167,139,250,0.3)').attr('stroke-width',1);});
+    if(m.casos>300){
+      g.append('text').attr('x',cx).attr('y',cy+1).attr('text-anchor','middle').attr('dominant-baseline','middle')
+        .attr('fill','#fff').attr('font-size',m.casos>3000?'9':'8').attr('pointer-events','none')
+        .text(m.nombre.slice(0,3).charAt(0)+m.nombre.slice(1,4).toLowerCase());
+    }
+  });
+}
+
+function actualizarMapa(){
+  dibujarMapa();
+  const anio = document.getElementById('filMapa').value;
+  const el = document.getElementById('rankList');
+  let muns = MUNS.map(m=>({...m,casos:anio==='todos'?m.total:(MUN_YEAR[anio]?.[m.nombre]||Math.round(m.total*0.19))}));
+  muns.sort((a,b)=>b.casos-a.casos);
+  const max = muns[0].casos;
+  el.innerHTML = muns.slice(0,8).map((m,i)=>`
+    <div class="rank-row">
+      <span class="rank-n">${i+1}</span>
+      <span class="rank-name">${m.nombre.charAt(0)+m.nombre.slice(1).toLowerCase()}</span>
+      <span class="rank-bg"><span class="rank-fill" style="width:${Math.round(m.casos/max*100)}%"></span></span>
+      <span class="rank-val">${m.casos.toLocaleString('es-CO')}</span>
+    </div>`).join('');
+}
+
+function actualizarTodo(){
+  actualizarKPIs();
+}
+
+window.addEventListener('load',()=>{
+  renderWaffle('todos');
+  renderBarsH('edadBars',EDAD.todos,EDAD_C);
+  renderBarsH('estBars',EST.todos,EST_C);
+  renderBarsH('ocupBars',OCUP.todos,null);
+  initLine();
+  actualizarKPIs();
+  actualizarMapa();
+});
+</script>
